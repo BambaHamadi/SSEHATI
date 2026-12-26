@@ -1,0 +1,28 @@
+إضافة سطر الربط داخل <head> في index.html (قبل </head>):
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+وإضافة هذا المقطع قبل </body>:
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.warn("SSEHATI service worker:", error));
+  });
+}
+</script>
+
+مهم: صحّح الروابط القديمة في index.html:
+- canonical: https://bambahamadi.github.io/SSEHATI/
+- og:url: https://bambahamadi.github.io/SSEHATI/
+- og:image: https://bambahamadi.github.io/SSEHATI/og.jpg (إذا كان og.jpg موجوداً في جذر المستودع)
+- داخل JSON-LD غيّر url إلى https://bambahamadi.github.io/SSEHATI/
+  و image إلى https://bambahamadi.github.io/SSEHATI/og.jpg إذا كانت الصورة موجودة.
+
+ارفع الملفات الأربعة التالية إلى جذر مستودع SSEHATI بجانب index.html:
+manifest.webmanifest
+sw.js
+icon-192.png
+icon-512.png
+
+ملاحظة: service worker يخزن الصفحة والملفات المحلية التي يزورها المستخدم، بما فيها صور المنتجات عند فتحها، ولا يضمن توفر صور لم يسبق تحميلها دون إنترنت.
