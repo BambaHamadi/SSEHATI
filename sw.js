@@ -14,7 +14,7 @@ self.addEventListener("install", event => {
       try { await cache.add(new Request(file, {cache: "reload"})); }
       catch (error) { console.warn("SSEHATI cache skipped:", file, error); }
     }
-    self.skipWaiting();
+    await self.skipWaiting();
   })());
 });
 
@@ -29,7 +29,6 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
-
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
@@ -37,12 +36,9 @@ self.addEventListener("fetch", event => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
     if (cached) return cached;
-
     try {
       const response = await fetch(request);
-      if (response && response.ok) {
-        cache.put(request, response.clone()).catch(() => {});
-      }
+      if (response && response.ok) cache.put(request, response.clone()).catch(() => {});
       return response;
     } catch (error) {
       if (request.mode === "navigate") {
