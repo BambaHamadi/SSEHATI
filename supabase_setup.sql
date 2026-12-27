@@ -20,7 +20,7 @@ create table if not exists public.ssehati_orders (
   customer_name text not null,
   customer_phone text not null,
   customer_type text not null default 'customer' check (customer_type in ('customer','member')),
-  payment_method text not null,
+  payment_method text,
   payment_account text,
   subtotal numeric(12,2) not null default 0,
   total numeric(12,2) not null default 0,
@@ -149,3 +149,7 @@ for select to authenticated using(bucket_id='ssehati-payment-proofs' and (auth.j
 drop policy if exists "SSEHATI admin delete proofs" on storage.objects;
 create policy "SSEHATI admin delete proofs" on storage.objects
 for delete to authenticated using(bucket_id='ssehati-payment-proofs' and (auth.jwt()->>'email')='nba806256@gmail.com');
+
+
+-- SSEHATI WhatsApp-only checkout: payment selection is no longer required.
+alter table public.ssehati_orders alter column payment_method drop not null;
