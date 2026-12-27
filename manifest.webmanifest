@@ -1,9 +1,8 @@
-
 {
   "id": "./",
   "name": "SSEHATI – صحتي",
   "short_name": "SSEHATI",
-  "description": "متجر صحتي للمنتجات الطبيعية",
+  "description": "متجر صحتي للمنتجات الطبيعية في نواكشوط",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
