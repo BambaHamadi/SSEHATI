@@ -1,11 +1,12 @@
-const CACHE_NAME = "ssehati-photo-opening-v5";
+const CACHE_NAME = "ssehati-approved-logo-v6";
 const CORE_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./ssehati-opening.jpg"
+  "./ssehati-opening.jpg",
+  "./ssehati-logo.jpg"
 ];
 
 self.addEventListener("install", event => {
