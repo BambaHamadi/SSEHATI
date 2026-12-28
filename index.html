@@ -36,13 +36,35 @@ footer{background:#123d29;color:#e8f1e9;text-align:center;padding:28px 15px 100p
 .admin{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin:20px 0}.admin.open{display:block}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.admin-orders{max-height:420px;overflow:auto}.order{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.status{padding:5px;border-radius:8px}.danger{background:#a22;color:white}.small{font-size:12px}
 @media(max-width:700px){.nav{display:none}.hero{min-height:330px;padding:24px 19px;background-position:60% center}.trust{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:8px}.head{height:64px}.brand b{font-size:18px}.admin-grid,.formrow{grid-template-columns:1fr}}
 @media(min-width:1000px){.hero{min-height:410px}.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Opening photo */
+#ssehatiSplash{position:fixed;inset:0;z-index:99999;background:#073b29;display:flex;align-items:center;justify-content:center;padding:12px}
+#ssehatiSplash img{width:100%;height:100%;object-fit:contain}
+#ssehatiSplash .enter{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:0;border-radius:28px;background:#fff;color:#0b5639;font-weight:800;padding:13px 28px}
+#ssehatiSplash.hide{display:none}
+.promo-slot{margin:22px auto;padding:20px;border-radius:20px;background:#0e5438;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.promo-slot h2{margin:0 0 6px}.promo-slot p{margin:0}
+@media(max-width:600px){.promo-slot{display:block}.promo-slot a{margin-top:12px}}
+
 </style></head><body>
+
+<div id="ssehatiSplash">
+  <img src="./ssehati-opening.jpg" alt="SSEHATI صحتي">
+  <button class="enter" type="button" onclick="document.getElementById('ssehatiSplash').classList.add('hide')">الدخول إلى المتجر</button>
+</div>
+
 <div class="top">🌿 منتجات DXN · الطلب عبر واتساب · التوصيل داخل نواكشوط</div>
 <header><div class="wrap head"><a class="brand" href="#"><span class="logo">🌿</span><span><b>SSEHATI</b><small>صحتي · صحة طبيعية لحياة أفضل</small></span></a><nav class="nav"><a href="#home">الرئيسية</a><a href="#shop">المنتجات</a><a href="#about">عن المتجر</a><a href="https://wa.me/22248436080" target="_blank">اتصل بنا</a></nav><button class="iconbtn" id="openCart">🛒<span class="count" id="count">0</span></button></div></header>
 <main class="wrap" id="home"><div class="hero"><div class="hero-copy"><div class="eyebrow">SSEHATI · نواكشوط – موريتانيا</div><h1>من قلب الطبيعة إلى بيتك</h1><p>اكتشف منتجات DXN للعناية والتغذية والمشروبات. اختر سعر الزبون أو العضو وأرسل طلبك بسهولة.</p><div class="actions"><a class="btn gold" href="#shop">تسوّق الآن ←</a><a class="btn outline" href="https://wa.me/22248436080" target="_blank">تواصل عبر واتساب</a></div></div></div>
 <div class="trust"><div><span>🌱</span>منتجات DXN</div><div><span>🛒</span>طلب سهل</div><div><span>📱</span>تواصل واتساب</div><div><span>🚚</span>التوصيل في نواكشوط</div></div>
 <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
 <div class="stats"><div class="stat" id="productCount">104 منتج</div><div class="stat">6 فئات</div><div class="stat">أسعار الزبون والعضو</div><div class="stat" id="connection">المتجر يعمل محلياً حتى إعداد الربط</div></div>
+
+<section class="promo-slot" id="promo">
+ <div><h2>مساحة العروض والإعلانات</h2><p>تابع أحدث المنتجات والعروض في متجر صحتي.</p></div>
+ <a class="btn gold" href="https://wa.me/22248436080?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6" target="_blank" rel="noopener">استفسار عن عرض</a>
+</section>
+
 <section id="shop"><h2 class="section-title">منتجاتنا</h2><p class="sub">اختر الفئة وابحث عن المنتج ثم أضفه إلى السلة.</p><div class="categories" id="categories"></div><div class="tools"><input class="search" id="search" type="search" placeholder="ابحث عن اسم المنتج..."><select class="select" id="priceType"><option value="customer">أسعار الزبون</option><option value="member">أسعار العضو</option></select></div><div class="grid" id="products"></div></section>
 <section id="about"><h2 class="section-title">عن SSEHATI</h2><p class="sub">متجر منتجات DXN في نواكشوط، موريتانيا.</p><div class="info-grid"><div class="info"><b>🌿 منتجات متنوعة</b><p>مكملات غذائية ومشروبات وقهوة ومنتجات للعناية الشخصية والمنزل.</p></div><div class="info"><b>📦 الطلب والتوصيل</b><p>أرسل طلبك لتأكيد التوفر وتفاصيل التوصيل داخل نواكشوط.</p></div><div class="info"><b>🤝 سعر العضو</b><p>يمكنك اختيار سعر الزبون أو سعر عضو DXN.</p></div></div><p style="text-align:center;margin-top:18px"><a class="btn" href="https://wa.me/22248436080">واتساب: +222 48 43 60 80</a></p></section>
 <section id="adminSection"><div class="sheet-head"><h2 class="section-title">إدارة المتجر</h2><button class="btn light" id="adminLoginBtn">دخول المدير</button></div><div class="admin" id="adminPanel"><p class="note">لوحة إدارة SSEHATI — تظهر بعد تسجيل دخول المدير.</p><div class="actions"><button class="btn" id="seedProducts">مزامنة المنتجات الأصلية (104)</button><button class="btn light" id="refreshOrders">تحديث الطلبات</button><button class="btn light" id="logoutAdmin">تسجيل الخروج</button></div><h3>إضافة / تعديل منتج</h3><input class="field" id="editId" type="hidden"><div class="admin-grid"><input class="field" id="editName" placeholder="اسم المنتج"><select class="field" id="editCat"><option value="s">مكملات غذائية</option><option value="f">أطعمة ومشروبات</option><option value="p">العناية الشخصية</option><option value="k">العناية بالبشرة</option><option value="h">منتجات منزلية</option><option value="o">ملابس</option></select><input class="field" id="editCustomer" type="number" placeholder="سعر الزبون"><input class="field" id="editMember" type="number" placeholder="سعر العضو"><input class="field" id="editImage" type="file" accept="image/jpeg,image/png,image/webp"></div><div class="actions"><button class="btn" id="saveProduct">حفظ المنتج</button><button class="btn light" id="clearProduct">تفريغ الحقول</button></div><h3>الطلبات</h3><div class="admin-orders" id="adminOrders">سجّل الدخول لعرض الطلبات.</div><h3>إحصائيات</h3><div id="salesStats" class="stat">تظهر بعد تحميل الطلبات.</div></div></section>

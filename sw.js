@@ -1,10 +1,11 @@
-const CACHE_NAME = "ssehati-pwa-v3";
+const CACHE_NAME = "ssehati-photo-opening-v5";
 const CORE_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./ssehati-opening.jpg"
 ];
 
 self.addEventListener("install", event => {
