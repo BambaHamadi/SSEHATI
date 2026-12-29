@@ -34,10 +34,7 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
-          name: ssehati-pages
 
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: ssehati-pages
