@@ -1,0 +1,152 @@
+/* ==========================================================
+   SSEHATI – theme-app.css
+   يُطبّق فقط عندما يُفتح الموقع كتطبيق مثبّت (html.app-mode)
+   الألوان: العلم الموريتاني (أخضر، ذهبي، أحمر)
+   ========================================================== */
+
+:root{
+  --mr-green:#006233;
+  --mr-green-dark:#004a25;
+  --mr-gold:#ffc400;
+  --mr-red:#d01c1f;
+}
+
+/* إخفاء عناصر الموقع غير المناسبة للتطبيق */
+html.app-mode .top,
+html.app-mode .nav,
+html.app-mode .langs,
+html.app-mode .hero,
+html.app-mode .trust,
+html.app-mode .stats,
+html.app-mode #about,
+html.app-mode footer,
+html.app-mode #adminSection{ display:none !important; }
+
+/* الخلفية */
+html.app-mode body{
+  background:#fbf8ef;
+  padding-bottom:150px;
+}
+html.app-mode main.wrap{ padding-top:6px; }
+
+/* الشريط العلوي للتطبيق */
+html.app-mode header{
+  background:linear-gradient(90deg,var(--mr-green-dark),var(--mr-green));
+  border-bottom:0;
+  box-shadow:0 6px 18px rgba(0,98,51,.25);
+}
+html.app-mode .head{ height:64px; }
+html.app-mode .brand b{
+  color:#fff; background:none; -webkit-text-fill-color:#fff; font-size:19px;
+}
+html.app-mode .brand small{ color:#ffe27a; }
+html.app-mode .logo{ background:var(--mr-gold); box-shadow:none; }
+html.app-mode .iconbtn{
+  background:var(--mr-gold); color:var(--mr-green-dark); border:0; width:44px; height:44px;
+}
+html.app-mode .count{ background:var(--mr-red); color:#fff; }
+
+/* شريط العروض الترويجي بالأحمر والذهبي */
+html.app-mode .promo-bar{
+  background:var(--mr-red);
+  border-radius:0 0 18px 18px;
+  padding:12px 14px;
+  box-shadow:0 8px 20px rgba(208,28,31,.25);
+}
+html.app-mode .promo-bar::after{ display:none; }
+html.app-mode .promo-badge{ background:var(--mr-gold); color:#2b2300; }
+html.app-mode .promo-badge.urgent{ background:#fff; color:var(--mr-red); }
+html.app-mode .promo-cta{ background:var(--mr-gold); color:#2b2300; }
+html.app-mode .promo-dots button.on{ background:var(--mr-gold); }
+
+/* شريط المنتجات والأسعار المتحرك */
+html.app-mode .ticker{
+  background:var(--mr-gold);
+  border:0;
+  border-radius:14px;
+  margin:12px 0 10px;
+  padding:10px 0;
+  box-shadow:0 6px 14px rgba(255,196,0,.35);
+}
+html.app-mode .ticker-item{
+  background:#fff;
+  border:0;
+  border-radius:999px;
+  padding:4px 12px 4px 4px;
+  color:#1f1f1f;
+  font-weight:800;
+}
+html.app-mode .ticker-item img{ border-radius:50%; }
+
+/* العناوين والأقسام */
+html.app-mode .section-title{ color:var(--mr-green); }
+html.app-mode .section-title::after{ background:var(--mr-red); }
+html.app-mode section{ padding:18px 0; }
+html.app-mode #offers .offers-heading .section-title{ color:var(--mr-red); }
+
+/* الفئات */
+html.app-mode .cat.active{ background:var(--mr-green); border-color:var(--mr-green); }
+html.app-mode .cat{ border-color:#e6dcc0; }
+
+/* بطاقات المنتجات */
+html.app-mode .card{
+  border-color:#eadfb8;
+  border-radius:18px;
+  box-shadow:0 6px 16px rgba(0,98,51,.08);
+}
+html.app-mode .price{ color:var(--mr-green); }
+html.app-mode .add{
+  background:var(--mr-red);
+  box-shadow:0 8px 16px rgba(208,28,31,.35);
+}
+html.app-mode .photo{ background:#fbf6e6; }
+
+/* العروض */
+html.app-mode .offer{ border-color:#eadfb8; }
+html.app-mode .offer-badge{ background:var(--mr-gold); color:#2b2300; }
+html.app-mode .offer-badge.urgent{ background:var(--mr-red); color:#fff; }
+html.app-mode .offer-body .btn{ background:var(--mr-green); }
+
+/* سلة الطلب السفلية مع الإجمالي */
+html.app-mode .bottom{
+  bottom:64px;
+  background:#fff;
+  border-top:3px solid var(--mr-red);
+  box-shadow:0 -6px 16px rgba(0,0,0,.08);
+  padding:10px 16px;
+}
+html.app-mode .bottom strong{ color:var(--mr-red); }
+html.app-mode .bottom .btn{ background:var(--mr-green); }
+
+/* شريط التنقّل السفلي للتطبيق */
+.app-tabs{ display:none; }
+html.app-mode .app-tabs{
+  display:flex;
+  position:fixed;
+  bottom:0; left:0; right:0;
+  z-index:30;
+  background:var(--mr-green);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  justify-content:space-around;
+  border-top:3px solid var(--mr-gold);
+}
+html.app-mode .app-tabs a{
+  flex:1;
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+  font-size:12px;
+  font-weight:800;
+  padding:4px 0;
+}
+html.app-mode .app-tabs a span{
+  display:block;
+  font-size:20px;
+  line-height:1.3;
+}
+html.app-mode .app-tabs a:last-child{ color:var(--mr-gold); }
+
+/* الاختصارات تبقى مرئية على الهاتف */
+html.app-mode .overlay .sheet{ background:#fbf8ef; }
+html.app-mode .btn{ background:var(--mr-green); }
+html.app-mode .btn.gold{ background:var(--mr-gold); color:#2b2300; }
