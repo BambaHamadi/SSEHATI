@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.bambahamadi.twa",
-        "sha256_cert_fingerprints": ["AC:D8:40:96:84:A4:9E:78:F2:8D:53:26:B7:50:4C:A2:12:6D:C7:FE:6E:A9:29:D3:0B:6F:96:93:86:0A:96:97"]
-      }
-    }]
