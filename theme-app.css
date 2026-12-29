@@ -20,7 +20,8 @@ html.app-mode .trust,
 html.app-mode .stats,
 html.app-mode #about,
 html.app-mode footer,
-html.app-mode #adminSection{ display:none !important; }
+/* Keep the manager entry available in installed-app mode. */
+html.app-mode #adminSection{ display:block !important; }
 
 /* الخلفية */
 html.app-mode body{
