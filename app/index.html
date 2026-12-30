@@ -1,159 +1,697 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17623e">
 <title>صحتي SSEHATI</title>
-<meta name="theme-color" content="#006233">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+ --green:#17623e;--dark:#0e432c;--gold:#d5a94f;
+ --bg:#f5f8f4;--white:#fff;--text:#20352a;
+ --muted:#78867c;--line:#e3ebe3;
+}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#fbfdf9}
-main{width:100%;height:100%;height:100dvh}
-iframe{display:block;width:100%;height:100%;border:0;background:#fbfdf9}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Cairo,Tahoma,sans-serif;
+ padding-bottom:90px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:20;background:#ffffffed;
+ backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.head{
+ height:66px;display:flex;align-items:center;
+ justify-content:space-between;padding:0 14px;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{
+ width:43px;height:43px;border-radius:50%;
+ object-fit:contain;background:white;border:1px solid var(--line);
+}
+.brand b{display:block;color:var(--green);font-size:18px;line-height:1.3}
+.brand small{display:block;color:var(--muted);font-size:10px}
+.icon{
+ border:1px solid var(--line);background:white;color:var(--green);
+ width:42px;height:42px;border-radius:50%;font-size:19px;position:relative;
+}
+.count{
+ position:absolute;top:-5px;left:-5px;background:var(--gold);
+ color:#222;border-radius:20px;min-width:19px;height:19px;
+ font-size:11px;display:grid;place-items:center;padding:0 4px;
+}
+main{max-width:850px;margin:auto;padding:0 12px}
+.gallery{
+ margin:12px 0;border-radius:17px;overflow:hidden;
+ height:155px;background:#e8f1e8;position:relative;
+}
+.gallery img{
+ width:100%;height:100%;object-fit:cover;
+ display:block;transition:opacity .4s;
+}
+.gallery-caption{
+ position:absolute;bottom:0;right:0;left:0;
+ padding:22px 13px 10px;color:white;
+ background:linear-gradient(transparent,#0009);
+ font-weight:800;font-size:14px;
+}
+.welcome{
+ background:linear-gradient(120deg,var(--dark),var(--green));
+ color:white;padding:17px;border-radius:17px;margin:12px 0;
+}
+.welcome h1{font-size:21px;margin:0 0 5px}
+.welcome p{font-size:12px;margin:0;color:#e1eee4}
+.promo{
+ margin:12px 0;background:white;border:1px solid var(--line);
+ border-radius:16px;overflow:hidden;
+}
+.promo img{width:100%;height:150px;object-fit:cover;display:block}
+.promo-body{padding:12px}
+.promo-body h3{margin:0;color:var(--green);font-size:16px}
+.promo-body p{font-size:12px;color:var(--muted);white-space:pre-line}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:20px 2px 8px;
+}
+.section-head h2{font-size:19px;margin:0;color:var(--green)}
+.small-note{font-size:11px;color:var(--muted)}
+.search{
+ width:100%;border:1px solid var(--line);border-radius:13px;
+ padding:12px 14px;background:white;outline:none;margin:8px 0;
+}
+.categories{
+ display:flex;gap:8px;overflow:auto;padding:7px 0 12px;
+ scrollbar-width:none;
+}
+.cat{
+ white-space:nowrap;border:1px solid var(--line);
+ background:white;color:var(--green);border-radius:25px;
+ padding:8px 14px;font-size:12px;font-weight:700;
+}
+.cat.active{background:var(--green);color:white}
+.price-select{
+ width:100%;padding:10px;border:1px solid var(--line);
+ border-radius:12px;background:white;margin-bottom:12px;
+}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.product{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:9px;min-width:0;
+ box-shadow:0 4px 15px #163b2510;
+}
+.product-photo{
+ width:100%;aspect-ratio:1;background:#f5f8f3;
+ border-radius:11px;overflow:hidden;
+}
+.product-photo img{width:100%;height:100%;object-fit:contain}
+.product h3{
+ font-size:12px;line-height:1.6;min-height:39px;margin:8px 0 3px;
+}
+.price{color:var(--green);font-weight:800;font-size:15px}
+.member{font-size:10px;color:var(--muted)}
+.add{
+ width:100%;border:0;background:var(--green);color:white;
+ border-radius:10px;padding:8px;margin-top:8px;font-weight:800;
+}
+.empty{
+ text-align:center;background:white;padding:25px;
+ border-radius:14px;color:var(--muted);font-size:13px;
+}
+.bottom{
+ position:fixed;bottom:0;right:0;left:0;z-index:30;
+ display:flex;justify-content:space-around;align-items:center;
+ background:#fff;border-top:1px solid var(--line);
+ padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+}
+.bottom button{
+ border:0;background:none;color:var(--muted);
+ font-size:10px;font-weight:700;display:flex;
+ flex-direction:column;align-items:center;gap:2px;
+}
+.bottom button span{font-size:21px}
+.bottom button.active{color:var(--green)}
+.overlay{
+ display:none;position:fixed;inset:0;background:#0008;
+ z-index:50;align-items:flex-end;justify-content:center;
+}
+.overlay.open{display:flex}
+.sheet{
+ width:100%;max-width:650px;max-height:92dvh;overflow:auto;
+ background:var(--bg);border-radius:22px 22px 0 0;
+ padding:17px 15px calc(20px + env(safe-area-inset-bottom));
+}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.sheet-head h2{margin:0;color:var(--green);font-size:19px}
+.close{
+ border:1px solid var(--line);background:white;
+ width:38px;height:38px;border-radius:50%;font-size:20px;
+}
+.cartline{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;padding:12px 0;border-bottom:1px solid var(--line);
+ font-size:12px;
+}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{
+ width:30px;height:30px;border:1px solid var(--line);
+ background:white;border-radius:50%;font-weight:800;
+}
+.field{
+ display:block;width:100%;padding:12px;margin:8px 0;
+ border:1px solid var(--line);border-radius:11px;background:white;
+}
+.total{
+ color:var(--green);font-size:19px;font-weight:800;
+ margin:12px 0;
+}
+.send{
+ width:100%;border:0;border-radius:12px;padding:13px;
+ background:var(--green);color:white;font-weight:800;
+}
+.note{font-size:11px;color:var(--muted);line-height:1.8}
+.status{text-align:center;font-size:11px;color:var(--muted);padding:15px}
+@media(min-width:600px){
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gallery{height:220px}
+}
 </style>
 </head>
 
 <body>
+
+<header>
+ <div class="head">
+  <div class="brand">
+   <img class="logo" src="../brand-logo.png" alt="صحتي">
+   <div><b>SSEHATI</b><small>صحتي · صحة طبيعية لحياة أفضل</small></div>
+  </div>
+  <button class="icon" onclick="openCart()">🛒<span class="count" id="count">0</span></button>
+ </div>
+</header>
+
 <main>
-<iframe id="store" src="../?appview=1&amp;version=3" title="متجر صحتي"></iframe>
+
+ <div class="gallery">
+  <img id="galleryImage" src="../hero-banner.webp" alt="عروض صحتي">
+  <div class="gallery-caption" id="galleryCaption">مرحباً بكم في متجر صحتي</div>
+ </div>
+
+ <div class="welcome">
+  <h1>من قلب الطبيعة إلى بيتك 🌿</h1>
+  <p>اكتشف منتجات DXN واختر ما يناسبك من المنتجات والعروض.</p>
+ </div>
+
+ <div id="promoArea"></div>
+
+ <div class="section-head">
+  <h2>منتجاتنا</h2>
+  <span class="small-note" id="productCount">جارٍ التحميل...</span>
+ </div>
+
+ <input class="search" id="search" type="search" placeholder="ابحث عن اسم المنتج...">
+
+ <div class="categories" id="categories"></div>
+
+ <select class="price-select" id="priceType">
+  <option value="customer">عرض أسعار الزبون</option>
+  <option value="member">عرض أسعار العضو</option>
+ </select>
+
+ <div class="products" id="products">
+  <div class="empty">جارٍ تحميل المنتجات...</div>
+ </div>
+
+ <div class="section-head"><h2>عن متجر صحتي</h2></div>
+ <div class="welcome">
+  <p>متجر صحتي للمنتجات الطبيعية في نواكشوط – موريتانيا.</p>
+  <p>للطلب والاستفسار: 48 43 60 80</p>
+ </div>
+
+ <div class="status" id="connection">جارٍ الاتصال بالمتجر...</div>
+
 </main>
 
+<nav class="bottom">
+ <button class="active" onclick="goHome(this)"><span>⌂</span>الرئيسية</button>
+ <button onclick="goProducts(this)"><span>▦</span>المنتجات</button>
+ <button onclick="goOffers(this)"><span>🎁</span>العروض</button>
+ <button onclick="openCart()"><span>🛒</span>السلة</button>
+ <button onclick="contactUs()"><span>👤</span>تواصل معنا</button>
+</nav>
+
+<div class="overlay" id="cartOverlay">
+ <div class="sheet">
+  <div class="sheet-head">
+   <h2>سلة مشترياتك 🛒</h2>
+   <button class="close" onclick="closeCart()">×</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="total">
+   قيمة المنتجات: <span id="subtotal">0</span> أوقية
+  </div>
+  <div class="note">
+   رسوم التوصيل: <b id="deliveryView">0</b> أوقية
+  </div>
+  <div class="total">
+   الإجمالي: <span id="grandTotal">0</span> أوقية
+  </div>
+
+  <input class="field" id="buyerName" placeholder="اسمك الكامل">
+  <input class="field" id="buyerPhone" type="tel" placeholder="رقم هاتفك">
+  <input class="field" id="buyerAddress" placeholder="عنوان التوصيل بالتفصيل">
+
+  <select class="field" id="buyerType">
+   <option value="customer">زبون</option>
+   <option value="member">عضو DXN</option>
+  </select>
+
+  <select class="field" id="paymentMethod">
+   <option value="">جارٍ تحميل وسائل الدفع...</option>
+  </select>
+
+  <p class="note">
+   لا ترسل أي مبلغ قبل تأكيد الطلب مع المتجر.
+   عند الضغط على زر الإرسال ستفتح رسالة الطلب عبر واتساب.
+  </p>
+
+  <button class="send" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+ </div>
+</div>
+
 <script>
-const store=document.getElementById("store");
+const SUPABASE_URL="https://dpjvzlmanofecloqvvdz.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_3BRiPpsJ7VQLvISXkl6cXQ_zn0arRUb";
+const WHATSAPP="22248436080";
 
-store.addEventListener("load",function(){
-  try{
-    const doc=store.contentDocument;
-    if(!doc)return;
+const sb=window.supabase.createClient(
+ SUPABASE_URL,SUPABASE_ANON_KEY
+);
 
-    doc.documentElement.classList.add("app-mode");
+let PRODUCTS=[];
+let OFFERS=[];
+let PAYMENTS=[];
+let DELIVERY=0;
+let CART={};
+let CATEGORY="all";
+let GALLERY_INDEX=0;
 
-    let style=doc.getElementById("ssehati-app-fix");
-    if(!style){
-      style=doc.createElement("style");
-      style.id="ssehati-app-fix";
-      doc.head.appendChild(style);
-    }
+const CATEGORIES=[
+ ["all","كل المنتجات"],
+ ["s","مكملات غذائية"],
+ ["f","أطعمة ومشروبات"],
+ ["p","العناية الشخصية"],
+ ["k","العناية بالبشرة"],
+ ["h","منتجات منزلية"],
+ ["o","ملابس"]
+];
 
-    style.textContent=`
-      html,body{
-        width:100%!important;
-        max-width:100%!important;
-        overflow-x:hidden!important;
-      }
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString("ar-MR");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-      body{padding-bottom:110px!important}
+function productImage(p){
+ if(p.image_url)return p.image_url;
+ return "../"+p.id+".webp";
+}
 
-      .wrap{
-        width:100%!important;
-        max-width:100%!important;
-        padding-left:10px!important;
-        padding-right:10px!important;
-      }
+function drawCategories(){
+ $("categories").innerHTML=CATEGORIES.map(c=>`
+  <button class="cat ${CATEGORY===c[0]?"active":""}"
+   onclick="chooseCategory('${c[0]}')">${c[1]}</button>
+ `).join("");
+}
 
-      .hero{display:none!important}
+function chooseCategory(c){
+ CATEGORY=c;
+ drawCategories();
+ drawProducts();
+}
 
-      .ssehati-gallery{
-        width:100%!important;
-        max-width:100%!important;
-        margin:8px auto!important;
-        padding:0 10px!important;
-      }
+function drawProducts(){
+ const q=$("search").value.trim().toLowerCase();
+ const member=$("priceType").value==="member";
 
-      .ssehati-gallery-frame{
-        width:100%!important;
-        height:145px!important;
-        min-height:145px!important;
-        max-height:145px!important;
-        border-radius:13px!important;
-      }
+ const list=PRODUCTS.filter(p=>
+  p.active!==false &&
+  (CATEGORY==="all"||p.category===CATEGORY) &&
+  String(p.name||"").toLowerCase().includes(q)
+ );
 
-      .ssehati-gallery-slide{
-        width:100%!important;
-        height:100%!important;
-      }
+ $("productCount").textContent=PRODUCTS.length+" منتج";
 
-      .ssehati-gallery-slide img{
-        width:100%!important;
-        height:100%!important;
-        object-fit:cover!important;
-      }
+ if(!list.length){
+  $("products").innerHTML='<div class="empty">لا توجد منتجات مطابقة.</div>';
+  return;
+ }
 
-      .ssehati-gallery-caption{
-        padding:20px 10px 10px!important;
-      }
+ $("products").innerHTML=list.map(p=>`
+  <article class="product">
+   <div class="product-photo">
+    <img loading="lazy" src="${esc(productImage(p))}"
+     alt="${esc(p.name)}"
+     onerror="this.style.opacity='.15'">
+   </div>
+   <h3>${esc(p.name)}</h3>
+   <div class="price">
+    ${money(member?p.member_price:p.customer_price)} أوقية
+   </div>
+   <div class="member">
+    سعر العضو: ${money(p.member_price)} أوقية
+   </div>
+   <button class="add" onclick="addToCart('${p.id}')">
+    + أضف إلى السلة
+   </button>
+  </article>
+ `).join("");
+}
 
-      .ssehati-gallery-caption b{font-size:14px!important}
-      .ssehati-gallery-caption span{font-size:10px!important}
+async function loadProducts(){
+ const {data,error}=await sb
+  .from("ssehati_products")
+  .select("*")
+  .eq("active",true)
+  .order("id");
 
-      .promo-bar{
-        width:calc(100% - 20px)!important;
-        margin:8px auto!important;
-        padding:8px!important;
-        gap:7px!important;
-      }
+ if(error){
+  $("connection").textContent="تعذر الاتصال بالمنتجات: "+error.message;
+  return;
+ }
 
-      .promo-thumb{
-        width:42px!important;
-        height:42px!important;
-        flex:0 0 42px!important;
-      }
+ PRODUCTS=data||[];
+ drawProducts();
+ $("connection").textContent="متصل بقاعدة بيانات متجر صحتي ✓";
+}
 
-      .promo-text b{font-size:13px!important}
-      .promo-text span{font-size:10px!important}
+async function loadOffers(){
+ const {data,error}=await sb
+  .from("ssehati_offers")
+  .select("*")
+  .eq("active",true)
+  .order("sort_order")
+  .order("id");
 
-      .offer{
-        flex:0 0 82%!important;
-        max-width:82%!important;
-      }
+ if(error){
+  console.log(error);
+  return;
+ }
 
-      .offer-img{
-        width:100%!important;
-        height:135px!important;
-        aspect-ratio:auto!important;
-        object-fit:cover!important;
-      }
+ const now=Date.now();
 
-      .offer-body{padding:10px!important}
-      .offer-body h3{font-size:15px!important}
-      .offer-body p{font-size:11px!important}
+ OFFERS=(data||[]).filter(o=>
+  (!o.starts_at||Date.parse(o.starts_at)<=now) &&
+  (!o.ends_at||Date.parse(o.ends_at)>=now)
+ );
 
-      .photo{
-        width:100%!important;
-        aspect-ratio:1!important;
-      }
+ drawOffer();
+}
 
-      .photo img{
-        width:100%!important;
-        height:100%!important;
-        max-height:150px!important;
-        object-fit:contain!important;
-      }
+function drawOffer(){
+ if(!OFFERS.length){
+  $("promoArea").innerHTML="";
+  return;
+ }
 
-      img,video{
-        max-width:100%!important;
-      }
+ if(GALLERY_INDEX>=OFFERS.length)GALLERY_INDEX=0;
 
-      .bottom{
-        bottom:55px!important;
-      }
+ const o=OFFERS[GALLERY_INDEX];
+ const title=o.title_ar||o.title||"عرض صحتي";
+ const body=o.body_ar||"اكتشف عروضنا الجديدة.";
 
-      .app-tabs{
-        display:flex!important;
-      }
-    `;
-  }catch(error){
-    console.log("SSEHATI app:",error);
+ $("promoArea").innerHTML=`
+  <div class="section-head"><h2>🎁 عروض صحتي</h2>
+   <span class="small-note">${GALLERY_INDEX+1} / ${OFFERS.length}</span>
+  </div>
+  <div class="promo">
+   ${o.image_url?`<img src="${esc(o.image_url)}" alt="عرض صحتي">`:""}
+   <div class="promo-body">
+    <h3>${esc(title)}</h3>
+    <p>${esc(body)}</p>
+    <button class="add" onclick="contactUs()">اطلب الآن عبر واتساب</button>
+   </div>
+  </div>
+ `;
+}
+
+function startGallery(){
+ const images=[
+  "../hero-banner.webp",
+  "../how-to-order.webp",
+  "../0.webp",
+  "../1.webp",
+  "../2.webp",
+  "../3.webp"
+ ];
+
+ setInterval(()=>{
+  GALLERY_INDEX=(GALLERY_INDEX+1)%images.length;
+  $("galleryImage").src=images[GALLERY_INDEX];
+
+  const captions=[
+   "مرحباً بكم في متجر صحتي",
+   "منتجات صحتي الطبيعية",
+   "اكتشف منتجاتنا",
+   "تسوق بسهولة مع صحتي",
+   "عروض صحتي",
+   "صحتي – صحة طبيعية لحياة أفضل"
+  ];
+
+  $("galleryCaption").textContent=captions[GALLERY_INDEX];
+ },4500);
+
+ setInterval(()=>{
+  if(OFFERS.length){
+   GALLERY_INDEX=(GALLERY_INDEX+1)%OFFERS.length;
+   drawOffer();
   }
+ },6000);
+}
+
+async function loadPayments(){
+ const {data,error}=await sb
+  .from("ssehati_payment_methods")
+  .select("id,name,account_number,active")
+  .eq("active",true)
+  .order("id");
+
+ if(error){
+  $("paymentMethod").innerHTML='<option value="">وسائل الدفع غير متاحة حالياً</option>';
+  return;
+ }
+
+ PAYMENTS=data||[];
+
+ $("paymentMethod").innerHTML=PAYMENTS.map(p=>`
+  <option value="${p.id}">
+   ${esc(p.name)} — ${esc(p.account_number||"")}
+  </option>
+ `).join("")||'<option value="">لا توجد وسائل دفع مفعلة</option>';
+}
+
+async function loadDelivery(){
+ const {data,error}=await sb
+  .from("ssehati_settings")
+  .select("value")
+  .eq("key","delivery_fee")
+  .maybeSingle();
+
+ if(!error&&data){
+  DELIVERY=Math.max(0,Number(data.value)||0);
+ }
+ drawCart();
+}
+
+function addToCart(id){
+ CART[id]=(CART[id]||0)+1;
+ drawCart();
+}
+
+function changeQty(id,amount){
+ CART[id]=(CART[id]||0)+amount;
+ if(CART[id]<=0)delete CART[id];
+ drawCart();
+}
+
+function getTotals(){
+ const member=$("buyerType").value==="member";
+ let subtotal=0,count=0;
+
+ Object.entries(CART).forEach(([id,qty])=>{
+  const p=PRODUCTS.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  subtotal+=Number(member?p.member_price:p.customer_price)*qty;
+  count+=qty;
+ });
+
+ return {subtotal,count,total:subtotal+DELIVERY,member};
+}
+
+function drawCart(){
+ const t=getTotals();
+
+ $("count").textContent=t.count;
+ $("subtotal").textContent=money(t.subtotal);
+ $("deliveryView").textContent=money(DELIVERY);
+ $("grandTotal").textContent=money(t.total);
+
+ const rows=Object.entries(CART).filter(x=>x[1]>0);
+
+ if(!rows.length){
+  $("cartItems").innerHTML='<div class="empty">السلة فارغة حالياً.</div>';
+  return;
+ }
+
+ $("cartItems").innerHTML=rows.map(([id,qty])=>{
+  const p=PRODUCTS.find(x=>String(x.id)===String(id));
+  if(!p)return "";
+
+  const price=t.member?p.member_price:p.customer_price;
+
+  return `
+   <div class="cartline">
+    <div>${esc(p.name)}<br>
+     <small>${money(price)} × ${qty}</small>
+    </div>
+    <div class="qty">
+     <button onclick="changeQty('${id}',-1)">−</button>
+     <b>${qty}</b>
+     <button onclick="changeQty('${id}',1)">+</button>
+    </div>
+   </div>
+  `;
+ }).join("");
+}
+
+function openCart(){
+ $("cartOverlay").classList.add("open");
+ drawCart();
+}
+
+function closeCart(){
+ $("cartOverlay").classList.remove("open");
+}
+
+$("cartOverlay").addEventListener("click",e=>{
+ if(e.target===$("cartOverlay"))closeCart();
 });
 
+async function sendOrder(){
+ const t=getTotals();
+
+ if(!t.count){
+  alert("أضف منتجات إلى السلة أولاً.");
+  return;
+ }
+
+ const name=$("buyerName").value.trim();
+ const phone=$("buyerPhone").value.trim();
+ const address=$("buyerAddress").value.trim();
+
+ if(!name||!phone||!address){
+  alert("أدخل الاسم ورقم الهاتف وعنوان التوصيل.");
+  return;
+ }
+
+ const payment=PAYMENTS.find(p=>
+  String(p.id)===$("paymentMethod").value
+ );
+
+ if(!payment){
+  alert("اختر وسيلة دفع متاحة.");
+  return;
+ }
+
+ const lines=Object.entries(CART).map(([id,qty])=>{
+  const p=PRODUCTS.find(x=>String(x.id)===String(id));
+  if(!p)return "";
+
+  const price=t.member?p.member_price:p.customer_price;
+
+  return `• ${p.name} × ${qty} = ${money(price*qty)} أوقية`;
+ }).filter(Boolean);
+
+ const msg=
+ `طلب جديد من SSEHATI – صحتي
+الاسم: ${name}
+الهاتف: ${phone}
+العنوان: ${address}
+الصفة: ${t.member?"عضو DXN":"زبون"}
+وسيلة الدفع: ${payment.name}
+رقم الحساب: ${payment.account_number||"يرسل بعد التأكيد"}
+
+المنتجات:
+${lines.join("\n")}
+
+قيمة المنتجات: ${money(t.subtotal)} أوقية
+رسوم التوصيل: ${money(DELIVERY)} أوقية
+الإجمالي: ${money(t.total)} أوقية
+
+يرجى تأكيد توفر المنتجات وتفاصيل الدفع والتوصيل.`;
+
+ const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+
+ window.location.href=url;
+}
+
+function goHome(btn){
+ setActive(btn);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goProducts(btn){
+ setActive(btn);
+ $("search").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function goOffers(btn){
+ setActive(btn);
+ $("promoArea").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function setActive(btn){
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+
+function contactUs(){
+ window.open("https://wa.me/"+WHATSAPP,"_blank");
+}
+
+$("search").addEventListener("input",drawProducts);
+$("priceType").addEventListener("change",drawProducts);
+$("buyerType").addEventListener("change",drawCart);
+
+drawCategories();
+drawCart();
+
+Promise.all([
+ loadProducts(),
+ loadOffers(),
+ loadPayments(),
+ loadDelivery()
+]);
+
+startGallery();
+
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("../sw.js").catch(console.error);
+ navigator.serviceWorker.register("../sw.js").catch(console.warn);
 }
 </script>
+
 </body>
 </html>
