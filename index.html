@@ -6,6 +6,7 @@
 <meta name="claude:search" content="تطبيق متجر لطلب منتجات DXN الطبيعية من متجر صحتي في نواكشوط، مع عروض وسلة مشتريات وطلب مباشر عبر واتساب. واجهة هاتف بالعربية بألوان أخضر وذهبي.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e432c">
+<link rel="icon" href="img/logo-person.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,6 +39,8 @@ svg{display:block}
   border-radius:0 0 32px 32px;
 }
 .top-row{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
 .brand p{margin:0;font-size:13px;opacity:.8}
 .brand h1{margin:2px 0 0;font-size:28px;font-weight:900;line-height:1.1}
 .iconbtn{
@@ -75,6 +78,9 @@ main{padding:0 16px}
   background:linear-gradient(140deg,var(--moss),var(--forest));
 }
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.pic{background:#fff;align-items:stretch;box-shadow:0 14px 28px -16px rgba(7,34,22,.55)}
+.slide.pic::after{display:none}
+.slide.pic img{object-fit:cover;object-position:center}
 .slide::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(to top,rgba(7,34,22,.92) 10%,rgba(7,34,22,.05) 75%);
@@ -244,8 +250,11 @@ main{padding:0 16px}
   <header class="top">
     <div class="top-row">
       <div class="brand">
-        <p>أهلاً بك في</p>
-        <h1>صحتي</h1>
+        <img class="logo" src="img/logo-person.webp" alt="شعار صحتي">
+        <div>
+          <p>أهلاً بك في</p>
+          <h1>صحتي</h1>
+        </div>
       </div>
       <button class="iconbtn" id="cartBtn" type="button" aria-label="فتح السلة">
         <span data-icon="cart"></span>
@@ -342,6 +351,12 @@ const IMAGE_BASE="";
 const CATEGORIES=[
   ["all","الكل"],["s","مكملات غذائية"],["f","أطعمة ومشروبات"],
   ["p","العناية الشخصية"],["k","العناية بالبشرة"],["h","منزلية"],["o","ملابس"]
+];
+const BANNERS=[
+  "img/banner-herbs.webp",
+  "img/banner-honey.webp",
+  "img/banner-animated.gif",
+  "img/banner-family.webp"
 ];
 const DEFAULT_SLIDES=[
   {title:"من قلب الطبيعة إلى بيتك",body:"منتجات DXN الطبيعية، مختارة لصحتك كل يوم."},
@@ -592,16 +607,18 @@ const heroObserver=new IntersectionObserver(entries=>{
 },{root:$("hero"),threshold:0.6});
 
 function renderHero(){
-  const slides=OFFERS.length
-    ? OFFERS.map(o=>{
-        const title=o.title_ar||o.title||"عرض صحتي";
-        return {img:o.image_url,title,body:o.body_ar||"اكتشف عروضنا الجديدة.",cta:"اطلب الآن",href:waLink("مرحباً، أريد الاستفسار عن العرض: "+title)};
-      })
-    : DEFAULT_SLIDES.map(s=>({img:"",title:s.title,body:s.body,cta:"تصفح المنتجات"}));
+  // Banner pictures first (animated GIF included), then live offers from the database.
+  const pics=BANNERS.map(src=>({pic:true,img:src}));
+  const offers=OFFERS.map(o=>{
+    const title=o.title_ar||o.title||"عرض صحتي";
+    return {img:o.image_url,title,body:o.body_ar||"اكتشف عروضنا الجديدة.",cta:"اطلب الآن",href:waLink("مرحباً، أريد الاستفسار عن العرض: "+title)};
+  });
+  const slides=[...pics,...offers];
 
   const hero=$("hero");
-  hero.innerHTML=slides.map(s=>`
-    <article class="slide">
+  hero.innerHTML=slides.map(s=>s.pic
+    ? `<article class="slide pic"><img alt="" src="${esc(s.img)}"></article>`
+    : `<article class="slide">
       ${s.img?`<img alt="" src="${esc(s.img)}">`:""}
       <div class="slide-body">
         <h3>${esc(s.title)}</h3>
