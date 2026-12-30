@@ -382,6 +382,39 @@ function drawProducts(){
 }
 
 async function loadProducts(){
+ $("connection").textContent="جارٍ تحميل المنتجات...";
+
+ const {data,error}=await sb
+  .from("ssehati_products")
+  .select("*")
+  .order("id");
+
+ if(error){
+  $("connection").textContent=
+   "تعذر تحميل المنتجات: "+error.message;
+
+  $("productCount").textContent="خطأ في التحميل";
+  $("products").innerHTML=
+   '<div class="empty">تعذر تحميل المنتجات. تحقق من الاتصال بقاعدة البيانات.</div>';
+
+  console.error("Products error:",error);
+  return;
+ }
+
+ PRODUCTS=data||[];
+
+ drawProducts();
+
+ $("productCount").textContent=
+  PRODUCTS.length+" منتج";
+
+ $("connection").textContent=
+  PRODUCTS.length>0
+   ? "تم تحميل المنتجات بنجاح ✓"
+   : "الاتصال ناجح، لكن جدول المنتجات فارغ.";
+
+ console.log("SSEHATI PRODUCTS:",PRODUCTS);
+}
  const {data,error}=await sb
   .from("ssehati_products")
   .select("*")
