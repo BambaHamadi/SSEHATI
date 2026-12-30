@@ -1,122 +1,159 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صحتي SSEHATI</title>
-<meta name="theme-color" content="#fbfdf9">
+<meta name="theme-color" content="#006233">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #fbfdf9;
-}
-
-main {
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-}
-
-iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #fbfdf9;
-}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#fbfdf9}
+main{width:100%;height:100%;height:100dvh}
+iframe{display:block;width:100%;height:100%;border:0;background:#fbfdf9}
 </style>
 </head>
 
 <body>
 <main>
-  <iframe
-    id="store"
-    src="../?appview=1"
-    title="متجر صحتي"
-    allow="payment">
-  </iframe>
+<iframe id="store" src="../?appview=1&amp;version=3" title="متجر صحتي"></iframe>
 </main>
 
 <script>
-const store = document.getElementById("store");
+const store=document.getElementById("store");
 
-store.addEventListener("load", function () {
-  try {
-    const doc = store.contentDocument;
+store.addEventListener("load",function(){
+  try{
+    const doc=store.contentDocument;
+    if(!doc)return;
 
-    if (!doc) return;
+    doc.documentElement.classList.add("app-mode");
 
-    const style = doc.createElement("style");
+    let style=doc.getElementById("ssehati-app-fix");
+    if(!style){
+      style=doc.createElement("style");
+      style.id="ssehati-app-fix";
+      doc.head.appendChild(style);
+    }
 
-    style.textContent = `
-      html, body {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: hidden !important;
+    style.textContent=`
+      html,body{
+        width:100%!important;
+        max-width:100%!important;
+        overflow-x:hidden!important;
       }
 
-      .ssehati-gallery {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 0 10px !important;
-        margin: 8px auto !important;
+      body{padding-bottom:110px!important}
+
+      .wrap{
+        width:100%!important;
+        max-width:100%!important;
+        padding-left:10px!important;
+        padding-right:10px!important;
       }
 
-      .ssehati-gallery-frame {
-        height: 145px !important;
-        max-height: 145px !important;
-        border-radius: 13px !important;
+      .hero{display:none!important}
+
+      .ssehati-gallery{
+        width:100%!important;
+        max-width:100%!important;
+        margin:8px auto!important;
+        padding:0 10px!important;
       }
 
-      .ssehati-gallery-slide img {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
+      .ssehati-gallery-frame{
+        width:100%!important;
+        height:145px!important;
+        min-height:145px!important;
+        max-height:145px!important;
+        border-radius:13px!important;
       }
 
-      .ssehati-gallery-caption {
-        padding: 18px 10px 10px !important;
+      .ssehati-gallery-slide{
+        width:100%!important;
+        height:100%!important;
       }
 
-      .ssehati-gallery-caption b {
-        font-size: 15px !important;
+      .ssehati-gallery-slide img{
+        width:100%!important;
+        height:100%!important;
+        object-fit:cover!important;
       }
 
-      .ssehati-gallery-caption span {
-        font-size: 11px !important;
+      .ssehati-gallery-caption{
+        padding:20px 10px 10px!important;
       }
 
-      .promo-thumb {
-        width: 44px !important;
-        height: 44px !important;
+      .ssehati-gallery-caption b{font-size:14px!important}
+      .ssehati-gallery-caption span{font-size:10px!important}
+
+      .promo-bar{
+        width:calc(100% - 20px)!important;
+        margin:8px auto!important;
+        padding:8px!important;
+        gap:7px!important;
       }
 
-      img, video {
-        max-width: 100%;
+      .promo-thumb{
+        width:42px!important;
+        height:42px!important;
+        flex:0 0 42px!important;
+      }
+
+      .promo-text b{font-size:13px!important}
+      .promo-text span{font-size:10px!important}
+
+      .offer{
+        flex:0 0 82%!important;
+        max-width:82%!important;
+      }
+
+      .offer-img{
+        width:100%!important;
+        height:135px!important;
+        aspect-ratio:auto!important;
+        object-fit:cover!important;
+      }
+
+      .offer-body{padding:10px!important}
+      .offer-body h3{font-size:15px!important}
+      .offer-body p{font-size:11px!important}
+
+      .photo{
+        width:100%!important;
+        aspect-ratio:1!important;
+      }
+
+      .photo img{
+        width:100%!important;
+        height:100%!important;
+        max-height:150px!important;
+        object-fit:contain!important;
+      }
+
+      img,video{
+        max-width:100%!important;
+      }
+
+      .bottom{
+        bottom:55px!important;
+      }
+
+      .app-tabs{
+        display:flex!important;
       }
     `;
-
-    doc.head.appendChild(style);
-  } catch (error) {
-    console.log("SSEHATI app layout:", error);
+  }catch(error){
+    console.log("SSEHATI app:",error);
   }
 });
 
-if ("serviceWorker" in navigator) {
+if("serviceWorker" in navigator){
   navigator.serviceWorker.register("../sw.js").catch(console.error);
 }
 </script>
-
 </body>
 </html>
