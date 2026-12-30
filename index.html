@@ -398,7 +398,7 @@ async function loadAll(){
   if(!sb){ STATE="error"; renderGrid(); return; }
   try{
     const [pr,of,pm,st]=await Promise.all([
-      sb.from("ssehati_products").select("*").eq("active",true).order("id"),
+      sb.from("ssehati_products").select("*").order("id"),
       sb.from("ssehati_offers").select("*").eq("active",true).order("sort_order").order("id"),
       sb.from("ssehati_payment_methods").select("id,name,account_number,active").eq("active",true).order("id"),
       sb.from("ssehati_settings").select("value").eq("key","delivery_fee").maybeSingle()
