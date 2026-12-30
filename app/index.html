@@ -1,50 +1,122 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>تطبيق صحتي SSEHATI</title>
-<meta name="theme-color" content="#006233">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="صحتي">
-<link rel="manifest" href="./manifest.webmanifest">
+<title>صحتي SSEHATI</title>
+<meta name="theme-color" content="#fbfdf9">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
+
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Tahoma,Arial,sans-serif;background:#06452e}
-main{height:100%;display:flex;flex-direction:column}
-header{height:55px;flex-shrink:0;background:#06452e;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
-header b{font-size:19px}
-button{border:0;border-radius:22px;padding:9px 15px;background:#e6bd55;color:#17452c;font-weight:bold}
-iframe{width:100%;flex:1;border:0;background:white}
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fbfdf9;
+}
+
+main {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fbfdf9;
+}
 </style>
 </head>
+
 <body>
 <main>
-<header>
-<b>🌿 صحتي SSEHATI</b>
-<button id="install" hidden>تثبيت التطبيق</button>
-</header>
-<iframe src="../" title="متجر صحتي"></iframe>
+  <iframe
+    id="store"
+    src="../?appview=1"
+    title="متجر صحتي"
+    allow="payment">
+  </iframe>
 </main>
+
 <script>
-let installPrompt;
-const btn=document.getElementById('install');
-window.addEventListener('beforeinstallprompt',e=>{
- e.preventDefault();
- installPrompt=e;
- btn.hidden=false;
+const store = document.getElementById("store");
+
+store.addEventListener("load", function () {
+  try {
+    const doc = store.contentDocument;
+
+    if (!doc) return;
+
+    const style = doc.createElement("style");
+
+    style.textContent = `
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+      }
+
+      .ssehati-gallery {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 10px !important;
+        margin: 8px auto !important;
+      }
+
+      .ssehati-gallery-frame {
+        height: 145px !important;
+        max-height: 145px !important;
+        border-radius: 13px !important;
+      }
+
+      .ssehati-gallery-slide img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+      }
+
+      .ssehati-gallery-caption {
+        padding: 18px 10px 10px !important;
+      }
+
+      .ssehati-gallery-caption b {
+        font-size: 15px !important;
+      }
+
+      .ssehati-gallery-caption span {
+        font-size: 11px !important;
+      }
+
+      .promo-thumb {
+        width: 44px !important;
+        height: 44px !important;
+      }
+
+      img, video {
+        max-width: 100%;
+      }
+    `;
+
+    doc.head.appendChild(style);
+  } catch (error) {
+    console.log("SSEHATI app layout:", error);
+  }
 });
-btn.addEventListener('click',async()=>{
- if(!installPrompt)return;
- await installPrompt.prompt();
- installPrompt=null;
- btn.hidden=true;
-});
-if('serviceWorker' in navigator){
- navigator.serviceWorker.register('../sw.js').catch(console.error);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("../sw.js").catch(console.error);
 }
 </script>
+
 </body>
 </html>
