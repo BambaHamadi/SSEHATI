@@ -1,48 +1,65 @@
 function drawProducts(){
+
  const q=$("search").value.trim().toLowerCase();
  const member=$("priceType").value==="member";
 
+ // عرض جميع المنتجات دون فلترة التصنيفات
  const list=PRODUCTS.filter(p=>{
-  const category=String(p.category||"").toLowerCase().trim();
   const name=String(p.name||"").toLowerCase();
 
-  return p.active!==false &&
-   (CATEGORY==="all" ||
-    category===CATEGORY ||
-    category.includes(CATEGORY)) &&
-   name.includes(q);
+  return p.active!==false && name.includes(q);
  });
 
- $("productCount").textContent=PRODUCTS.length+" منتج";
+ // عدد المنتجات
+ $("productCount").textContent=
+  PRODUCTS.length+" منتج";
 
+ // إذا لم توجد منتجات
  if(!list.length){
-  $("products").innerHTML=
-   '<div class="empty">لا توجد منتجات مطابقة.</div>';
+  $("products").innerHTML=`
+   <div class="empty">
+    لا توجد منتجات حالياً.
+   </div>
+  `;
   return;
  }
 
+ // عرض بطاقات المنتجات
  $("products").innerHTML=list.map(p=>`
+
   <article class="product">
+
    <div class="product-photo">
-    <img loading="lazy"
+    <img
+     loading="lazy"
      src="${esc(productImage(p))}"
      alt="${esc(p.name)}"
-     onerror="this.style.opacity='.15'">
+     onerror="this.style.opacity='.15'"
+    >
    </div>
 
    <h3>${esc(p.name)}</h3>
 
    <div class="price">
-    ${money(member?p.member_price:p.customer_price)} أوقية
+    ${money(member?p.member_price:p.customer_price)}
+    أوقية
    </div>
 
    <div class="member">
-    سعر العضو: ${money(p.member_price)} أوقية
+    سعر العضو:
+    ${money(p.member_price)}
+    أوقية
    </div>
 
-   <button class="add" onclick="addToCart('${p.id}')">
+   <button
+    class="add"
+    onclick="addToCart('${p.id}')"
+   >
     + أضف إلى السلة
    </button>
+
   </article>
+
  `).join("");
+
 }
