@@ -224,4 +224,5 @@ let installPrompt=null;const installBtn=document.getElementById("installApp");wi
 
 if(new URLSearchParams(location.search).get("admin")==="1"){setTimeout(()=>{document.getElementById("adminSection")?.scrollIntoView({behavior:"smooth"});document.getElementById("loginOverlay")?.classList.add("open")},350)}
 (async()=>{try{let s=await sb.auth.getSession();if(s.data.session?.user?.email===ADMIN_EMAIL){adminUser=s.data.session.user;$("adminPanel").classList.add("open");$("adminLoginBtn").textContent="المدير متصل";await Promise.all([loadOrders(),loadPaymentAdmin(),loadDeliverySetting(),loadOffersAdmin(),loadProductsAdmin()])}}catch(e){console.warn(e)}applyLang();await Promise.all([loadProducts(),loadPaymentMethods(),loadDeliveryFee(),loadOffers()]);})();
-</script></body></html>
+</script></body></<script src="./media-gallery.js"></script>
+                  html>
