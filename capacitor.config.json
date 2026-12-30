@@ -1,0 +1,15 @@
+{
+  "appId": "com.ssehati.store",
+  "appName": "صحتي",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0e432c"
+  },
+  "ios": {
+    "backgroundColor": "#0e432c",
+    "contentInset": "automatic"
+  }
+}
