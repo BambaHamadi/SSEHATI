@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحتي SSEHATI · منتجات DXN</title>
+<meta name="description" content="منتجات DXN الأصلية بأسعار الزبون وأسعار العضو في نواكشوط">
+<meta name="theme-color" content="#0f5132">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#f5f7f4;color:#1b2e22;padding-bottom:86px;line-height:1.5}
+header{background:#0f5132;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header{display:flex;align-items:center;gap:12px}
+header img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;flex:0 0 auto}
+header h1{font-size:20px}
+header small{opacity:.85;font-size:13px}
+.promo{position:relative;background:#eaf2e8;overflow:hidden;aspect-ratio:16/8;max-height:320px;width:100%}
+.pslide{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.pslide.on{opacity:1}
+.pslide img{width:100%;height:100%;object-fit:cover;display:block}
+.pdots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.pdots button{width:8px;height:8px;border-radius:50%;border:0;background:#fff8;padding:0;cursor:pointer}
+.pdots button.on{background:#0f5132}
+.bar{display:flex;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #e3e9e1;position:sticky;top:0;z-index:4;flex-wrap:wrap}
+.bar input{flex:1 1 160px;padding:9px 12px;border:1px solid #cfd9cc;border-radius:8px;font:inherit;min-width:0}
+.seg{display:flex;border:1px solid #0f5132;border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;color:#0f5132;padding:9px 12px;font:inherit;cursor:pointer}
+.seg button.on{background:#0f5132;color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e9e1}
+.chip{flex:0 0 auto;border:1px solid #cfd9cc;background:#fff;border-radius:20px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:#1f7a4a;border-color:#1f7a4a;color:#fff}
+.count{padding:10px 16px 0;font-size:13px;color:#5d7265}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:10px 16px 20px}
+.card{background:#fff;border:1px solid #e3e9e1;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.im{aspect-ratio:1/1;background:#eef3ec;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.im img{width:100%;height:100%;object-fit:contain}
+.im span{font-size:40px}
+.cat{font-size:12px;color:#5d7265}
+.card h3{font-size:14px;font-weight:700;min-height:2.6em}
+.pv{font-size:12px;color:#8a6a1f}
+.prices{font-size:13px;color:#1b2e22}
+.prices b{display:block;font-size:15px;color:#0f5132}
+.prices .off{opacity:.45}
+.add{width:100%;border:0;background:#0f5132;color:#fff;border-radius:8px;padding:8px;font:inherit;font-size:14px;cursor:pointer;margin-top:auto}
+.add.done{background:#1f7a4a}
+.empty{padding:30px;text-align:center;color:#5d7265}
+.info{background:#fff;margin:0 16px 20px;padding:16px;border-radius:10px;border:1px solid #e3e9e1;font-size:14px}
+.info h2{font-size:16px;color:#0f5132;margin-bottom:8px}
+.info ol{padding-inline-start:20px}
+.info .note{color:#5d7265;margin-top:8px}
+footer{text-align:center;font-size:12px;color:#5d7265;padding:0 16px 20px}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #cfd9cc;padding:10px 16px;display:flex;align-items:center;gap:10px;z-index:6;box-shadow:0 -2px 10px rgba(0,0,0,.05)}
+.cartbar .sum{flex:1;font-size:14px}
+.cartbar .sum b{color:#0f5132;font-size:16px}
+.cartbar button,.cartbar a{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+#open{background:#0f5132;color:#fff}
+#wa{background:#25d366;color:#fff}
+#wa[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:9}
+.sheet.show{display:block}
+.panel{position:absolute;bottom:0;left:0;right:0;max-height:75vh;overflow:auto;background:#fff;border-radius:14px 14px 0 0;padding:16px}
+.panel h2{font-size:16px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eef2ec;font-size:14px}
+.line small{display:block;color:#5d7265}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border:1px solid #cfd9cc;background:#fff;border-radius:6px;font-size:16px;cursor:pointer}
+.totals{margin-top:12px;font-size:15px;display:flex;justify-content:space-between}
+.panel .wa2{display:block;margin-top:12px;text-align:center;background:#25d366;color:#fff;padding:12px;border-radius:8px;text-decoration:none}
+.panel .clr{margin-top:8px;width:100%;background:none;border:0;color:#b00020;padding:8px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.webp" alt="شعار صحتي" width="46" height="46">
+  <div>
+    <h1>SSEHATI · صحتي</h1>
+    <small>منتجات DXN الأصلية في نواكشوط</small>
+  </div>
+</header>
+
+<section class="promo" aria-label="عروض صحتي">
+  <div id="pframe" style="position:absolute;inset:0"></div>
+  <div class="pdots" id="pdots"></div>
+</section>
+
+<div class="bar">
+  <input id="q" type="search" placeholder="ابحث عن منتج..." aria-label="بحث">
+  <div class="seg" role="group" aria-label="نوع السعر">
+    <button data-t="c" class="on">سعر الزبون</button>
+    <button data-t="m">سعر العضو</button>
+  </div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="count" id="count"></div>
+<main class="grid" id="grid"></main>
+
+<section class="info" id="order">
+  <h2>طريقة الطلب</h2>
+  <ol>
+    <li>اختر المنتجات وأضفها إلى السلة.</li>
+    <li>افتح السلة واضغط «إرسال الطلب عبر واتساب».</li>
+    <li>أكّد الطلب والتوصيل معنا عبر واتساب.</li>
+  </ol>
+  <p><b>طرق الدفع:</b> بنكيلي · سداد · تحويل مصرفي (<b>22010206</b>)</p>
+  <p class="note">سعر العضو يطبق لأصحاب العضوية في DXN فقط. للانضمام كعضو تواصل معنا.</p>
+</section>
+
+<footer>© SSEHATI · صحتي</footer>
+
+<div class="cartbar">
+  <div class="sum">السلة: <span id="cnt">0</span> منتج · <b id="mini">0 أوقية</b></div>
+  <button id="open">عرض السلة</button>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <h2>سلة الطلب</h2>
+    <div id="items"></div>
+    <div class="totals"><span>المجموع</span><b id="tot">0 أوقية</b></div>
+    <a class="wa2" id="send" target="_blank" rel="noopener" href="#">إرسال الطلب عبر واتساب</a>
+    <button class="clr" id="clear">إفراغ السلة</button>
+    <button class="clr" id="close">إغلاق</button>
+  </div>
+</div>
+
+<script>
+const WA = "22248436080";
+const PRODUCTS=[{"n": "ريشي جانو RG 360 كبسولة", "c": "مكملات غذائية", "r": 6940, "d": 5420, "v": "124", "img": "img/0.webp", "e": "💊"}, {"n": "ريشي جانو RG 90 كبسولة", "c": "مكملات غذائية", "r": 2050, "d": 1600, "v": "36", "img": "img/1.webp", "e": "💊"}, {"n": "ريشي جانو RG 30 كبسولة", "c": "مكملات غذائية", "r": 720, "d": 570, "v": "12.5", "img": "img/2.webp", "e": "💊"}, {"n": "جانوسيليوم GL 360 كبسولة", "c": "مكملات غذائية", "r": 6940, "d": 5420, "v": "124", "img": "img/3.webp", "e": "💊"}, {"n": "جانوسيليوم GL 90 كبسولة", "c": "مكملات غذائية", "r": 2050, "d": 1600, "v": "36", "img": "img/4.webp", "e": "💊"}, {"n": "جانوسيليوم GL 30 كبسولة", "c": "مكملات غذائية", "r": 720, "d": 570, "v": "12.5", "img": "img/5.webp", "e": "💊"}, {"n": "سبيرولينا 500 حبة", "c": "مكملات غذائية", "r": 3940, "d": 3080, "v": "75", "img": "img/6.webp", "e": "💊"}, {"n": "سبيرولينا 120 حبة", "c": "مكملات غذائية", "r": 1050, "d": 820, "v": "20", "img": "img/7.webp", "e": "💊"}, {"n": "سبيرولينا بودر 50 غ", "c": "مكملات غذائية", "r": 1770, "d": 1390, "v": "33.5", "img": "img/8.webp", "e": "💊"}, {"n": "بوتنزي بلس 30 كبسولة", "c": "مكملات غذائية", "r": 1460, "d": 1140, "v": "26", "img": "img/9.webp", "e": "💊"}, {"n": "أندرو-جي 30 كبسولة", "c": "مكملات غذائية", "r": 630, "d": 490, "v": "10.5", "img": "img/10.webp", "e": "💊"}, {"n": "لقاح النحل 120 حبة", "c": "مكملات غذائية", "r": 1150, "d": 900, "v": "21", "img": "img/11.webp", "e": "💊"}, {"n": "كورديسيبس 60 كبسولة", "c": "مكملات غذائية", "r": 2760, "d": 2160, "v": "51", "img": "img/12.webp", "e": "💊"}, {"n": "عرف الأسد 120 حبة", "c": "مكملات غذائية", "r": 1570, "d": 1230, "v": "30", "img": "img/13.webp", "e": "💊"}, {"n": "كورديسيبس 120 حبة", "c": "مكملات غذائية", "r": 3920, "d": 3060, "v": "68.5", "img": "img/14.webp", "e": "💊"}, {"n": "بودرة اللؤلؤ 30 غ", "c": "مكملات غذائية", "r": 1420, "d": 1110, "v": "24.5", "img": "img/15.webp", "e": "💊"}, {"n": "ريشيليوم بودر 70 غ", "c": "مكملات غذائية", "r": 3890, "d": 3040, "v": "74", "img": "img/16.webp", "e": "💊"}, {"n": "مورنزي 30 كبسولة", "c": "مكملات غذائية", "r": 600, "d": 470, "v": "10", "img": "img/17.webp", "e": "💊"}, {"n": "مسحوق فطر عرف الأسد 30 غ", "c": "مكملات غذائية", "r": 1450, "d": 1130, "v": "25", "img": "img/18.webp", "e": "💊"}, {"n": "مسحوق الكورديسيبس 30 غ", "c": "مكملات غذائية", "r": 3120, "d": 2440, "v": "57", "img": "img/19.webp", "e": "💊"}, {"n": "مسحوق GL الريشي", "c": "مكملات غذائية", "r": 1050, "d": 820, "v": "19.5", "img": "img/20.webp", "e": "💊"}, {"n": "مسحوق RG الريشي", "c": "مكملات غذائية", "r": 1050, "d": 820, "v": "19.5", "img": "img/21.webp", "e": "💊"}, {"n": "عصير الكوردي باين", "c": "أطعمة ومشروبات", "r": 2420, "d": 1890, "v": "36", "img": "img/22.webp", "e": "🍵"}, {"n": "خل نيف-في الصحي", "c": "أطعمة ومشروبات", "r": 1020, "d": 800, "v": "14", "img": "img/23.webp", "e": "🍵"}, {"n": "عصير المورينزايم", "c": "أطعمة ومشروبات", "r": 880, "d": 680, "v": "16", "img": "img/24.webp", "e": "🍵"}, {"n": "عصير روسيل", "c": "أطعمة ومشروبات", "r": 660, "d": 520, "v": "10.5", "img": "img/25.webp", "e": "🍵"}, {"n": "عصير المورنزي", "c": "أطعمة ومشروبات", "r": 880, "d": 680, "v": "16", "img": "img/26.webp", "e": "🍵"}, {"n": "عصير المورينزينا 700 مل", "c": "أطعمة ومشروبات", "r": 1900, "d": 1480, "v": "34.5", "img": "img/27.webp", "e": "🍵"}, {"n": "عصير كيوي", "c": "أطعمة ومشروبات", "r": 1370, "d": 1060, "v": "20", "img": "img/28.webp", "e": "🍵"}, {"n": "أوتيا كورديسيبس قهوة 3 في 1", "c": "أطعمة ومشروبات", "r": 1020, "d": 800, "v": "13", "img": "img/29.webp", "e": "🍵"}, {"n": "أوتيا لينجزي القهوة السوداء", "c": "أطعمة ومشروبات", "r": 830, "d": 650, "v": "10.5", "img": "img/30.webp", "e": "🍵"}, {"n": "قهوة لينجزي 3 في 1 لايت", "c": "أطعمة ومشروبات", "r": 850, "d": 660, "v": "11", "img": "img/31.webp", "e": "🍵"}, {"n": "أوتيا لينجزي 3 في 1 لايت", "c": "أطعمة ومشروبات", "r": 840, "d": 660, "v": "10.5", "img": "img/32.webp", "e": "🍵"}, {"n": "أوتيا لينجزي قهوة 3 في 1", "c": "أطعمة ومشروبات", "r": 840, "d": 660, "v": "10.5", "img": "img/33.webp", "e": "🍵"}, {"n": "أوتيا يو كافيه ميكس", "c": "أطعمة ومشروبات", "r": 960, "d": 750, "v": "12", "img": "img/34.webp", "e": "🍵"}, {"n": "أوتيا فيتا كافيه ميكس", "c": "أطعمة ومشروبات", "r": 1080, "d": 850, "v": "14", "img": "img/35.webp", "e": "🍵"}, {"n": "أوتيا القهوة البيضاء زينو", "c": "أطعمة ومشروبات", "r": 810, "d": 640, "v": "10.5", "img": "img/36.webp", "e": "🍵"}, {"n": "أوتيا زي موكا ميكس", "c": "أطعمة ومشروبات", "r": 950, "d": 740, "v": "12", "img": "img/37.webp", "e": "🍵"}, {"n": "قهوة كورديسيبس 3 في 1", "c": "أطعمة ومشروبات", "r": 1020, "d": 800, "v": "12", "img": "img/38.webp", "e": "🍵"}, {"n": "لينجزي القهوة السوداء", "c": "أطعمة ومشروبات", "r": 830, "d": 650, "v": "11", "img": "img/39.webp", "e": "🍵"}, {"n": "ليمونزي", "c": "أطعمة ومشروبات", "r": 730, "d": 570, "v": "10", "img": "img/40.webp", "e": "🍵"}, {"n": "سبيرولينا سيريال", "c": "أطعمة ومشروبات", "r": 2090, "d": 1630, "v": "27", "img": "img/41.webp", "e": "🍵"}, {"n": "زي موكا", "c": "أطعمة ومشروبات", "r": 950, "d": 740, "v": "12.5", "img": "img/42.webp", "e": "🍵"}, {"n": "قهوة الكريمة", "c": "أطعمة ومشروبات", "r": 1130, "d": 880, "v": "12", "img": "img/43.webp", "e": "🍵"}, {"n": "قهوة عرف الأسد", "c": "أطعمة ومشروبات", "r": 1210, "d": 950, "v": "13.5", "img": "img/44.webp", "e": "🍵"}, {"n": "قهوة لينجزي 2 في 1", "c": "أطعمة ومشروبات", "r": 840, "d": 650, "v": "11", "img": "img/45.webp", "e": "🍵"}, {"n": "الميكوفيجي", "c": "أطعمة ومشروبات", "r": 2540, "d": 1980, "v": "45", "img": "img/46.webp", "e": "🍵"}, {"n": "أوتيا لينجزي قهوة 2 في 1", "c": "أطعمة ومشروبات", "r": 840, "d": 650, "v": "11", "img": "img/47.webp", "e": "🍵"}, {"n": "كريمة خالية من الألبان", "c": "أطعمة ومشروبات", "r": 230, "d": 180, "v": "3", "img": "img/48.webp", "e": "🍵"}, {"n": "سكر", "c": "أطعمة ومشروبات", "r": 130, "d": 110, "v": "2.5", "img": "img/49.webp", "e": "🍵"}, {"n": "كوكوزي", "c": "أطعمة ومشروبات", "r": 1150, "d": 900, "v": "14.5", "img": "img/50.webp", "e": "🍵"}, {"n": "زي منت بلس", "c": "أطعمة ومشروبات", "r": 140, "d": 110, "v": "3", "img": "img/51.webp", "e": "🍵"}, {"n": "نوتريزي", "c": "أطعمة ومشروبات", "r": 1920, "d": 1500, "v": "25.5", "img": "img/52.webp", "e": "🍵"}, {"n": "مشروب إنزيم التفاح", "c": "أطعمة ومشروبات", "r": 1750, "d": 1370, "v": "29", "img": "img/53.webp", "e": "🍵"}, {"n": "شاي جانو", "c": "أطعمة ومشروبات", "r": 1100, "d": 860, "v": "14", "img": "img/54.webp", "e": "🍵"}, {"n": "شاي أوشا", "c": "أطعمة ومشروبات", "r": 1060, "d": 830, "v": "11.5", "img": "img/55.webp", "e": "🍵"}, {"n": "شاي عرف الأسد أوشا", "c": "أطعمة ومشروبات", "r": 1230, "d": 960, "v": "10.5", "img": "img/56.webp", "e": "🍵"}, {"n": "مربى التفاح المخمر", "c": "أطعمة ومشروبات", "r": 620, "d": 490, "v": "7", "img": "img/57.webp", "e": "🍵"}, {"n": "مشروب عرف الأسد بالليمون", "c": "أطعمة ومشروبات", "r": 1030, "d": 800, "v": "14", "img": "img/58.webp", "e": "🍵"}, {"n": "سبيرودل توم يام", "c": "أطعمة ومشروبات", "r": 480, "d": 370, "v": "6", "img": "img/59.webp", "e": "🍵"}, {"n": "سبيرودل كاري", "c": "أطعمة ومشروبات", "r": 540, "d": 420, "v": "6.5", "img": "img/60.webp", "e": "🍵"}, {"n": "معكرونة سبيرودل", "c": "أطعمة ومشروبات", "r": 370, "d": 280, "v": "5", "img": "img/61.webp", "e": "🍵"}, {"n": "معكرونة أوشا نودل", "c": "أطعمة ومشروبات", "r": 370, "d": 280, "v": "5", "img": "img/62.webp", "e": "🍵"}, {"n": "عسل زهي", "c": "أطعمة ومشروبات", "r": 1490, "d": 1160, "v": "22", "img": "img/63.webp", "e": "🍵"}, {"n": "زيت جوز الهند VCO-L", "c": "أطعمة ومشروبات", "r": 1280, "d": 1010, "v": "17", "img": "img/64.webp", "e": "🍵"}, {"n": "مربى الأناناس", "c": "أطعمة ومشروبات", "r": 460, "d": 360, "v": "6", "img": "img/65.webp", "e": "🍵"}, {"n": "فاكهة الجوجوب", "c": "أطعمة ومشروبات", "r": 750, "d": 590, "v": "10", "img": "img/66.webp", "e": "🍵"}, {"n": "غوجي بيري", "c": "أطعمة ومشروبات", "r": 1770, "d": 1390, "v": "24", "img": "img/67.webp", "e": "🍵"}, {"n": "شاي فلورا", "c": "أطعمة ومشروبات", "r": 1240, "d": 970, "v": "16", "img": "img/68.webp", "e": "🍵"}, {"n": "ملح الهيمالايا", "c": "أطعمة ومشروبات", "r": 440, "d": 340, "v": "5.5", "img": "img/69.webp", "e": "🍵"}, {"n": "شاي أوزي", "c": "أطعمة ومشروبات", "r": 1000, "d": 770, "v": "15", "img": "img/70.webp", "e": "🍵"}, {"n": "بهارات متعددة الأغراض", "c": "أطعمة ومشروبات", "r": 1020, "d": 800, "v": "14.5", "img": "img/71.webp", "e": "🍵"}, {"n": "كعكة لينجزي بالأناناس", "c": "أطعمة ومشروبات", "r": 1420, "d": 1110, "v": "19", "img": "img/72.webp", "e": "🍵"}, {"n": "كعكة الكوكوبين", "c": "أطعمة ومشروبات", "r": 1420, "d": 1110, "v": "19", "img": "img/73.webp", "e": "🍵"}, {"n": "كعكة القهوة", "c": "أطعمة ومشروبات", "r": 1420, "d": 1110, "v": "19", "img": "img/74.webp", "e": "🍵"}, {"n": "كعكة سبيريناناس", "c": "أطعمة ومشروبات", "r": 1420, "d": 1110, "v": "19", "img": "img/75.webp", "e": "🍵"}, {"n": "صابون جانوزي ترانس", "c": "عناية شخصية", "r": 690, "d": 540, "v": "12.5", "img": "img/76.webp", "e": "🧼"}, {"n": "صابون أوشا ترانس", "c": "عناية شخصية", "r": 690, "d": 540, "v": "12.5", "img": "img/77.webp", "e": "🧼"}, {"n": "صابون جانوزي", "c": "عناية شخصية", "r": 200, "d": 160, "v": "3.5", "img": "img/78.webp", "e": "🧼"}, {"n": "معجون الأسنان 75 غ", "c": "عناية شخصية", "r": 290, "d": 220, "v": "4.5", "img": "img/79.webp", "e": "🧼"}, {"n": "معجون الأسنان بلس", "c": "عناية شخصية", "r": 490, "d": 380, "v": "8", "img": "img/80.webp", "e": "🧼"}, {"n": "معجون الأسنان 150 غ", "c": "عناية شخصية", "r": 450, "d": 350, "v": "7", "img": "img/81.webp", "e": "🧼"}, {"n": "فرشاة الأسنان للكبار", "c": "عناية شخصية", "r": 190, "d": 150, "v": "3.2", "img": "img/82.webp", "e": "🧼"}, {"n": "فرشاة الأسنان للصغار", "c": "عناية شخصية", "r": 190, "d": 150, "v": "3.2", "img": "img/83.webp", "e": "🧼"}, {"n": "شامبو جانوزي", "c": "عناية شخصية", "r": 620, "d": 490, "v": "11.5", "img": "img/84.webp", "e": "🧼"}, {"n": "رغوة الجسم جانوزي", "c": "عناية شخصية", "r": 620, "d": 490, "v": "11.5", "img": "img/85.webp", "e": "🧼"}, {"n": "بودرة تلكوم 250 غ", "c": "عناية شخصية", "r": 520, "d": 400, "v": "9.5", "img": "img/86.webp", "e": "🧼"}, {"n": "زيت جانو للمساج", "c": "عناية شخصية", "r": 570, "d": 450, "v": "10.5", "img": "img/87.webp", "e": "🧼"}, {"n": "كريم شاي (تي تري)", "c": "عناية شخصية", "r": 440, "d": 340, "v": "7", "img": "img/88.webp", "e": "🧼"}, {"n": "زهي ميكو", "c": "عناية شخصية", "r": 550, "d": 430, "v": "7.5", "img": "img/89.webp", "e": "🧼"}, {"n": "زيت الأطفال", "c": "عناية بالبشرة", "r": 460, "d": 360, "v": "7", "img": "img/90.webp", "e": "🧴"}, {"n": "ألوفيرا جل منظف للبشرة", "c": "عناية بالبشرة", "r": 460, "d": 360, "v": "7.5", "img": "img/91.webp", "e": "🧴"}, {"n": "ألوفيرا تونر مرطب", "c": "عناية بالبشرة", "r": 460, "d": 360, "v": "7.5", "img": "img/92.webp", "e": "🧴"}, {"n": "ألوفيرا أكوا جل (نهار)", "c": "عناية بالبشرة", "r": 880, "d": 680, "v": "15", "img": "img/93.webp", "e": "🧴"}, {"n": "ألوفيرا كريم ليلي", "c": "عناية بالبشرة", "r": 590, "d": 460, "v": "10", "img": "img/94.webp", "e": "🧴"}, {"n": "ألوفيرا لوشن الجسم واليدين", "c": "عناية بالبشرة", "r": 460, "d": 360, "v": "7.5", "img": "img/95.webp", "e": "🧴"}, {"n": "ألوفيرا مقشر", "c": "عناية بالبشرة", "r": 510, "d": 400, "v": "8", "img": "img/96.webp", "e": "🧴"}, {"n": "ألوفيرا قناع الترطيب", "c": "عناية بالبشرة", "r": 590, "d": 460, "v": "10", "img": "img/97.webp", "e": "🧴"}, {"n": "مقشر البابايا", "c": "عناية بالبشرة", "r": 600, "d": 470, "v": "10", "img": "img/98.webp", "e": "🧴"}, {"n": "منظف الصحون", "c": "منتجات منزلية", "r": 600, "d": 470, "v": "8", "img": "img/99.webp", "e": "🧽"}, {"n": "منظف الملابس", "c": "منتجات منزلية", "r": 710, "d": 560, "v": "10", "img": "img/100.webp", "e": "🧽"}, {"n": "منظف الأرضيات", "c": "منتجات منزلية", "r": 640, "d": 500, "v": "9", "img": "img/101.webp", "e": "🧽"}, {"n": "منظف المرافق", "c": "منتجات منزلية", "r": 460, "d": 360, "v": "6.5", "img": "img/102.webp", "e": "🧽"}, {"n": "كيمونو DXN أزرق داكن (S M L XL)", "c": "ملابس", "r": 2950, "d": 2300, "v": "", "img": "img/103.webp", "e": "🥋"}];
+const CATS = ["الكل", ...new Set(PRODUCTS.map(p => p.c))];
+let T = "c", cat = "الكل", q = "";
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("sehati_cart") || "{}") || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem("sehati_cart", JSON.stringify(cart)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n).toLocaleString("en-US") + " أوقية";
+const price = (p, t) => t === "m" ? p.d : p.r;
+const count = () => Object.values(cart).reduce((s, n) => s + n, 0);
+
+function renderChips() {
+  $("#chips").innerHTML = CATS.map(c => `<button class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+
+function renderGrid() {
+  const list = PRODUCTS.map((p, i) => ({ p, i }))
+    .filter(({ p }) => (cat === "الكل" || p.c === cat) && p.n.includes(q.trim()));
+  $("#count").textContent = `${list.length} منتج`;
+  $("#grid").innerHTML = list.length ? list.map(({ p, i }) => `
+    <article class="card">
+      <div class="im">${p.img ? `<img loading="lazy" decoding="async" width="196" height="240" src="${p.img}" alt="${esc(p.n)}">` : `<span>${esc(p.e)}</span>`}</div>
+      <div class="cat">${esc(p.c)}</div>
+      <h3>${esc(p.n)}</h3>
+      ${p.v ? `<div class="pv">نقاط PV: ${esc(p.v)}</div>` : ""}
+      <div class="prices">
+        <div class="${T === "c" ? "" : "off"}">سعر الزبون<b>${fmt(p.r)}</b></div>
+        <div class="${T === "m" ? "" : "off"}">سعر العضو<b>${fmt(p.d)}</b></div>
+      </div>
+      <button class="add ${cart[i] ? "done" : ""}" data-add="${i}">${cart[i] ? `في السلة (${cart[i]})` : "أضف إلى السلة"}</button>
+    </article>`).join("") : `<div class="empty">لا توجد منتجات مطابقة</div>`;
+}
+
+function renderCart() {
+  const ids = Object.keys(cart).filter(i => cart[i] > 0);
+  const label = T === "m" ? "سعر العضو" : "سعر الزبون";
+  const total = ids.reduce((s, i) => s + price(PRODUCTS[i], T) * cart[i], 0);
+  $("#cnt").textContent = count();
+  $("#mini").textContent = fmt(total);
+  $("#items").innerHTML = ids.length ? ids.map(i => {
+    const p = PRODUCTS[i];
+    return `<div class="line">
+      <div>${esc(p.n)}<small>${label}: ${fmt(price(p, T))}</small></div>
+      <div class="qty"><button data-dec="${i}">−</button><span>${cart[i]}</span><button data-inc="${i}">+</button></div>
+    </div>`;
+  }).join("") : `<p>السلة فارغة.</p>`;
+  $("#tot").textContent = fmt(total);
+  const lines = ids.map(i => `- ${PRODUCTS[i].n} × ${cart[i]}`).join("\n");
+  const msg = `طلب جديد (${label}):\n${lines}\nالمجموع: ${fmt(total)}`;
+  const send = $("#send");
+  send.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  send.setAttribute("aria-disabled", ids.length ? "false" : "true");
+}
+
+function setQty(i, n) {
+  if (n <= 0) delete cart[i]; else cart[i] = n;
+  save(); renderGrid(); renderCart();
+}
+
+function setT(t) {
+  T = t;
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.t === T));
+  renderGrid(); renderCart();
+}
+
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  cat = b.dataset.c; renderChips(); renderGrid();
+});
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const i = +b.dataset.add; setQty(i, (cart[i] || 0) + 1);
+});
+document.querySelector(".seg").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if (b) setT(b.dataset.t);
+});
+$("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
+$("#items").addEventListener("click", e => {
+  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+  if (inc) setQty(+inc.dataset.inc, (cart[inc.dataset.inc] || 0) + 1);
+  if (dec) setQty(+dec.dataset.dec, (cart[dec.dataset.dec] || 0) - 1);
+});
+$("#open").onclick = () => { renderCart(); $("#sheet").classList.add("show"); };
+$("#close").onclick = () => $("#sheet").classList.remove("show");
+$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") $("#sheet").classList.remove("show"); });
+$("#clear").onclick = () => { cart = {}; save(); renderGrid(); renderCart(); };
+$("#send").addEventListener("click", e => { if (count() === 0) e.preventDefault(); });
+
+renderChips(); renderGrid(); renderCart();
+
+// شرائح العروض المتحركة (تتغير وحدها، وتتوقف عند لمس الشاشة أو المرور عليها)
+(function promo() {
+  const P = ["promo/0.webp","promo/1.webp","promo/2.webp","promo/3.webp","promo/4.webp","promo/5.webp","promo/6.webp"];
+  const frame = $("#pframe"), dots = $("#pdots");
+  frame.innerHTML = P.map((src, k) => `<div class="pslide ${k === 0 ? "on" : ""}"><img src="${src}" alt="عرض ${k + 1}" ${k === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`).join("");
+  dots.innerHTML = P.map((_, k) => `<button aria-label="عرض ${k + 1}" class="${k === 0 ? "on" : ""}"></button>`).join("");
+  let k = 0, timer = null;
+  const show = n => {
+    const s = frame.children, d = dots.children;
+    s[k].classList.remove("on"); d[k].classList.remove("on");
+    k = (n + s.length) % s.length;
+    s[k].classList.add("on"); d[k].classList.add("on");
+  };
+  const start = () => { clearInterval(timer); timer = setInterval(() => show(k + 1), 4500); };
+  dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { show([...dots.children].indexOf(b)); start(); } });
+  frame.addEventListener("mouseenter", () => clearInterval(timer));
+  frame.addEventListener("mouseleave", start);
+  start();
+})();
+</script>
+</body>
+</html>
